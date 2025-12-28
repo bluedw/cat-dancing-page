@@ -1,0 +1,103 @@
+/* Dancing Animation Keyframes */
+
+@keyframes dance {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  10% {
+    transform: translateY(-30px) rotate(-5deg) scale(1.05);
+  }
+  20% {
+    transform: translateY(0) rotate(5deg) scale(1);
+  }
+  30% {
+    transform: translateY(-20px) rotate(-10deg) scale(1.1);
+  }
+  40% {
+    transform: translateY(0) rotate(10deg) scale(1);
+  }
+  50% {
+    transform: translateY(-40px) rotate(0deg) scale(1.15);
+  }
+  60% {
+    transform: translateY(0) rotate(-15deg) scale(1);
+  }
+  70% {
+    transform: translateY(-25px) rotate(15deg) scale(1.08);
+  }
+  80% {
+    transform: translateY(0) rotate(-8deg) scale(1);
+  }
+  90% {
+    transform: translateY(-35px) rotate(8deg) scale(1.12);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-50px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Apply animation when dancing class is active */
+.cat-wrapper.dancing .cat-image {
+  animation: dance 2s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+/* Additional bounce effect for the wrapper */
+.cat-wrapper.dancing {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Smooth transitions */
+.cat-wrapper {
+  transition: transform 0.3s ease;
+}
+
+.cat-image {
+  will-change: transform;
+  transition: filter 0.3s ease;
+}
+
+/* Hover effect when not dancing */
+.cat-wrapper:not(.dancing):hover .cat-image {
+  transform: scale(1.05) rotate(5deg);
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.2));
+}
